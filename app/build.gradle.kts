@@ -34,6 +34,15 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"
     }
+
+    // APK 产物命名：Mq7-Fakecall-v<version>-debug.apk / Mq7-Fakecall-v<version>.apk
+    applicationVariants.all {
+        val variantName = name
+        outputs.all {
+            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
+                "Mq7-Fakecall-v${android.defaultConfig.versionName}${if (variantName == "debug") "-debug" else ""}.apk"
+        }
+    }
 }
 
 dependencies {

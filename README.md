@@ -47,6 +47,15 @@
 
 </details>
 
+## 📦 下载安装
+
+前往 [**Releases**](https://github.com/lbw45/Mq7-Fakecall/releases/latest) 下载最新 APK：
+
+- **`Mq7-Fakecall-v0.1.0-debug.apk`**（约 14 MB，debug 签名，适合个人安装体验）
+- 也可从源码自行构建（见[从源码构建](#-从源码构建)）
+
+> Android 6.0+（minSdk 23）。安装时若提示"未知来源应用"，按系统指引允许即可。
+
 ## 📱 使用方法
 
 ### 1️⃣ 首次准备
