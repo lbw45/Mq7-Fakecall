@@ -1,0 +1,159 @@
+<resources>
+    <string name="app_name">Mq7-Fakecall</string>
+
+    <!-- Main -->
+    <string name="title_main">Simulated Call</string>
+    <string name="subtitle_app">Craft a realistic incoming call</string>
+    <string name="badge_ready">Account ready</string>
+    <string name="badge_alarm_ready">Scheduling ready</string>
+    <string name="badge_not_ready">Not ready</string>
+
+    <!-- Warnings -->
+    <string name="warn_account_disabled">The calling account is not enabled yet. Calls cannot be triggered until it is enabled. Tap to open system settings.</string>
+    <string name="warn_action_enable">Enable</string>
+    <string name="warn_exact_alarm">Missing the \"Alarms &amp; reminders\" permission. Scheduled calls will fail.</string>
+    <string name="warn_action_grant">Grant</string>
+    <string name="warn_battery">Allow this app to run in background (ignore battery optimization) so scheduled calls can fire.</string>
+    <string name="warn_action_allow">Allow</string>
+    <string name="warn_action_ignore">Ignore</string>
+    <string name="warn_autostart">Allow auto-start for this app so scheduled calls survive background cleanup.</string>
+    <string name="bg_guard_title">Keep it in background</string>
+    <string name="bg_guard_msg">Scheduled calls will fail if this app is swiped away from recents or cleaned by battery saver.\n\nRecommended in system settings://n1. Allow auto-start\n2. Battery → No restrictions (ignore optimization)\n\nDo not swipe this app away while a call is scheduled.</string>
+    <string name="bg_guard_go">Open settings</string>
+    <string name="bg_guard_ok">Got it</string>
+    <string name="sched_keep_bg_hint">Do not swipe this app away while scheduled</string>
+    <string name="card_permissions">Permissions</string>
+    <string name="perm_hint">Tap to open settings</string>
+    <string name="perm_phone">Phone (SIM state)</string>
+    <string name="perm_contacts">Contacts</string>
+    <string name="perm_audio">Audio files (read)</string>
+    <string name="perm_account">Calling account</string>
+    <string name="perm_alarm">Alarms &amp; reminders</string>
+    <string name="perm_battery">Background (battery whitelist)</string>
+    <string name="perm_autostart">Auto-start</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_not_granted">Not granted</string>
+    <string name="perm_footer">No background daemon: the app does not run after you leave; it is only woken when a scheduled call fires, then cleans up. Done using it? Tap the items above to turn off auto-start / battery whitelist. Granted permissions are never revoked automatically.</string>
+
+    <!-- 1. Caller info -->
+    <string name="section_caller">1. Caller Info</string>
+    <string name="label_caller_name">Caller name</string>
+    <string name="label_caller_number">Caller number</string>
+    <string name="action_save_contact">Save to contacts (show name on call)</string>
+    <string name="action_pick_from_contacts">Pick from contacts</string>
+    <string name="card_contacts">Caller contact</string>
+    <string name="card_time">Trigger time</string>
+    <string name="hint_when">When it rings</string>
+    <string name="hint_ring">Auto-missed if unanswered</string>
+    <string name="card_audio">Call audio</string>
+    <string name="audio_sub">Plays after answering</string>
+    <string name="action_change">Change</string>
+    <string name="privacy_contacts_local">Contacts are read locally only. Nothing is uploaded or shared.</string>
+    <string name="dialog_pick_contact">Select contact</string>
+    <string name="dialog_search_hint">Search name or number</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="toast_contact_picked">Picked: %1$s %2$s</string>
+    <string name="toast_contact_saved">Saved to contacts. Incoming calls will show the name.</string>
+    <string name="toast_contact_exists">This number already exists in contacts.</string>
+    <string name="toast_contact_failed">Failed to save contact. Check contacts permission.</string>
+    <string name="toast_contact_need_number">Enter the caller number first.</string>
+
+    <!-- 2. Schedule -->
+    <string name="section_schedule">2. Schedule</string>
+    <string name="chip_now">Now</string>
+    <string name="chip_10s">10s</string>
+    <string name="chip_30s">30s</string>
+    <string name="chip_1min">1 min</string>
+    <string name="chip_5min">5 min</string>
+    <string name="label_custom_seconds">Seconds (applies as you type)</string>
+    <string name="field_sec">Sec</string>
+    <string name="ring_hint">3+ s recommended · defaults to 45s</string>
+    <string name="field_min">Min</string>
+    <string name="compass_apply">Set time</string>
+    <string name="compass_applied">Scheduled for %1$s</string>
+    <string name="compass_applied_tomorrow">Scheduled for tomorrow %1$s</string>
+    <string name="toast_set">Set to %1$s</string>
+    <string name="pending_confirm_suffix">pending confirm</string>
+    <string name="toast_cleared_time">Call time cleared</string>
+    <string name="toast_cleared_ring">Ring duration cleared</string>
+    <string name="banner_scheduled">Will ring at %1$s</string>
+    <string name="sum_time_title">Call time</string>
+    <string name="sum_ring_title">Ring duration</string>
+    <string name="sum_start_exact">Start at %1$s</string>
+    <string name="sum_start_exact_tomorrow">Start tomorrow %1$s</string>
+    <string name="sum_start_delay">In %1$s</string>
+    <string name="sum_start_now">Instant</string>
+    <string name="sum_ring_value">Ring %1$s</string>
+    <string name="sum_ring_off">No timeout</string>
+    <string name="sum_pending">Not set</string>
+    <string name="summary_scheduled">Scheduled %1$s</string>
+    <string name="summary_configured">Set · pending confirm</string>
+    <string name="banner_delay">Will ring in %1$s</string>
+    <string name="banner_now">Starting now</string>
+    <string name="banner_ring">Ring for %1$s</string>
+    <string name="banner_ring_off">No ring timeout</string>
+    <string name="unit_sec">%1$d s</string>
+    <string name="unit_min">%1$d min</string>
+    <string name="unit_min_sec">%1$d min %2$d s</string>
+    <string name="compass_mode_hour">Hour</string>
+    <string name="compass_mode_min">Min</string>
+    <string name="compass_drag_hour">Drag the dial for hours</string>
+    <string name="compass_drag_min">Drag the dial for minutes</string>
+    <string name="wheel_minutes">min</string>
+    <string name="wheel_seconds">sec</string>
+    <string name="exact_hint">Tap to set time</string>
+    <string name="dialog_set_time">Set call time</string>
+    <string name="toast_custom_delay">Custom delay: %1$d s</string>
+
+    <!-- Ring timeout -->
+    <string name="label_ring_timeout">Ring duration</string>
+    <string name="chip_ring_15">15s</string>
+    <string name="chip_ring_30">30s</string>
+    <string name="chip_ring_45">45s</string>
+    <string name="chip_ring_60">60s</string>
+    <string name="chip_ring_off">No timeout</string>
+
+    <!-- 3. Answer audio -->
+    <string name="section_answer_audio">3. Audio played after answering</string>
+    <string name="answer_audio_unset">Not set (silent after answering)</string>
+    <string name="action_pick_audio">Pick audio</string>
+    <string name="action_clear">Clear</string>
+    <string name="toast_answer_audio_set">Answer audio set: %1$s</string>
+    <string name="toast_audio_share_failed">Failed to import shared audio</string>
+    <string name="audio_lib_title">Choose audio</string>
+    <string name="audio_lib_search">Search name or folder</string>
+    <string name="audio_lib_all">All</string>
+    <string name="audio_lib_browse">Browse other files</string>
+    <string name="audio_lib_cancel">Cancel</string>
+    <string name="audio_lib_perm">Allow reading audio to list your library</string>
+            <string name="audio_lib_recorder_none">Not linked · link to pick recordings here</string>
+    <string name="audio_lib_recorder_title">Recorder audios</string>
+    <string name="audio_lib_recorder_pick_connect">Link</string>
+    <string name="audio_lib_recorder_open">Open</string>
+    <string name="audio_lib_recorder_close">Hide</string>
+    <string name="audio_lib_recorder_linked">Linked · tap Open to show/hide</string>
+    <string name="audio_lib_grant">Grant</string>
+    <string name="audio_lib_empty">No audio in library. Use "Browse other files" below.</string>
+    <string name="toast_answer_audio_cleared">Answer audio cleared</string>
+
+    <!-- 4. Key sounds -->
+    <string name="section_key_sounds">4. Play sound on keypad press</string>
+    <string name="key_sounds_hint">Assign a sound to each keypad key; it plays when pressed during the call.</string>
+    <string name="key_sound_configured">Configured</string>
+    <string name="key_sound_unset">Not set</string>
+    <string name="action_pick">Pick</string>
+    <string name="toast_key_sound_set">Key %1$s set: %2$s</string>
+    <string name="toast_key_sound_cleared">Key %1$s cleared</string>
+
+    <!-- Trigger -->
+    <string name="action_call_scheduled">Confirm scheduled call</string>
+    <string name="action_call_now">Call now</string>
+    <string name="action_cancel_schedule">Cancel schedule</string>
+    <string name="status_need_number">Enter the caller number first.</string>
+    <string name="status_account_disabled">Calling account not enabled. Use the warning above to enable it.</string>
+    <string name="status_call_triggered">Call triggered. Watch the dialer.</string>
+    <string name="status_scheduled">Scheduled: call from %2$s / %3$s in %1$d s</string>
+    <string name="status_schedule_failed">Failed. Check the exact-alarm permission.</string>
+    <string name="status_schedule_cancelled">Schedule cancelled.</string>
+    <string name="audio_picked">Picked audio</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Mq7Fakecall" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 浅色背景 → 状态栏/导航栏图标用深色，否则白字看不清 -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

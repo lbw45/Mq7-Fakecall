@@ -1,0 +1,24 @@
+# IDE / 本机配置
+*.iml
+/.idea/
+.kotlin/
+/local.properties
+local.properties
+.DS_Store
+
+# Gradle / 构建产物
+.gradle/
+/build
+/app/build/
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# 签名密钥（切勿提交）
+*.keystore
+*.jks
+
+# 本地测试产物与临时文件
+/tmp/

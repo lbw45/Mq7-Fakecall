@@ -1,0 +1,165 @@
+<resources>
+    <string name="app_name">Mq7-Fakecall</string>
+
+    <!-- 主界面 -->
+    <string name="title_main">模拟来电</string>
+    <string name="subtitle_app">自定义一通真实来电</string>
+    <string name="badge_ready">账户就绪</string>
+    <string name="badge_alarm_ready">定时就绪</string>
+    <string name="badge_not_ready">未就绪</string>
+
+    <!-- 警告条 -->
+    <string name="warn_account_disabled">电话账户尚未启用，触发来电会无效。点击去系统设置开启。</string>
+    <string name="warn_action_enable">去开启</string>
+    <string name="warn_exact_alarm">缺少"闹钟和提醒"权限，定时来电会失败。</string>
+    <string name="warn_action_grant">去授权</string>
+    <string name="warn_battery">为保证定时来电生效，请允许本应用后台运行（忽略电池优化）。</string>
+    <string name="warn_action_allow">去允许</string>
+    <string name="warn_action_ignore">忽略</string>
+    <string name="warn_autostart">请允许本应用「自启动」，防止清理后台后定时失效。</string>
+    <string name="bg_guard_title">保持后台，定时才可靠</string>
+    <string name="bg_guard_msg">从最近任务划掉本应用、或被系统省电清理后，定时来电会失效。
+
+建议在系统设置中完成：
+1. 允许自启动
+2. 电池 → 无限制（忽略电池优化）
+
+定时期间请勿划掉本应用。</string>
+    <string name="bg_guard_go">去设置</string>
+    <string name="bg_guard_ok">知道了</string>
+    <string name="sched_keep_bg_hint">定时期间请勿划掉本应用后台</string>
+    <string name="card_permissions">权限设置</string>
+    <string name="perm_hint">点击前往系统设置</string>
+    <string name="perm_phone">电话权限（SIM 状态）</string>
+    <string name="perm_contacts">通讯录权限</string>
+    <string name="perm_audio">音频文件权限（读取本机音频）</string>
+    <string name="perm_account">电话账户</string>
+    <string name="perm_alarm">闹钟和提醒（定时）</string>
+    <string name="perm_battery">后台运行（电池优化白名单）</string>
+    <string name="perm_autostart">自启动</string>
+    <string name="perm_granted">已获取</string>
+    <string name="perm_not_granted">未获取</string>
+    <string name="perm_footer">应用无常驻后台：退出后不运行，仅在预约定时到点被唤醒，触发后自动清理。不再使用时，点上方各项关闭自启动/后台白名单即可；已获取权限不会被自动取消。</string>
+
+    <!-- 1. 来电信息 -->
+    <string name="section_caller">1. 来电信息</string>
+    <string name="label_caller_name">来电人姓名</string>
+    <string name="label_caller_number">来电号码</string>
+    <string name="action_save_contact">保存到通讯录（来电显示姓名）</string>
+    <string name="action_pick_from_contacts">通讯录选择</string>
+    <string name="card_contacts">来电联系人</string>
+    <string name="card_time">触发时间</string>
+    <string name="hint_when">何时响起</string>
+    <string name="hint_ring">无人接听自动转未接</string>
+    <string name="card_audio">来电音频</string>
+    <string name="audio_sub">接听后播放</string>
+    <string name="action_change">更换</string>
+    <string name="privacy_contacts_local">通讯录仅在本地读取与使用，不上传、不外发。</string>
+    <string name="dialog_pick_contact">选择联系人</string>
+    <string name="dialog_search_hint">搜索姓名或号码</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="toast_contact_picked">已选择：%1$s %2$s</string>
+    <string name="toast_contact_saved">已保存到通讯录，来电将显示姓名</string>
+    <string name="toast_contact_exists">该号码已存在于通讯录</string>
+    <string name="toast_contact_failed">保存联系人失败，请检查通讯录权限</string>
+    <string name="toast_contact_need_number">请先填写来电号码</string>
+
+    <!-- 2. 定时 -->
+    <string name="section_schedule">2. 定时</string>
+    <string name="chip_now">立即</string>
+    <string name="chip_10s">10秒</string>
+    <string name="chip_30s">30秒</string>
+    <string name="chip_1min">1分钟</string>
+    <string name="chip_5min">5分钟</string>
+    <string name="label_custom_seconds">秒数（输入即生效）</string>
+    <string name="field_sec">秒</string>
+    <string name="ring_hint">建议填 3 秒以上 · 未设置默认 45 秒</string>
+    <string name="field_min">分</string>
+    <string name="compass_apply">设定时刻</string>
+    <string name="compass_applied">已设定 %1$s 来电</string>
+    <string name="compass_applied_tomorrow">已设定明天 %1$s 来电</string>
+    <string name="toast_set">已设置 %1$s</string>
+    <string name="pending_confirm_suffix">待确定</string>
+    <string name="toast_cleared_time">已清除来电时间设置</string>
+    <string name="toast_cleared_ring">已清除响铃时长设置</string>
+    <string name="banner_scheduled">将于 %1$s 启动来电</string>
+    <string name="sum_time_title">来电时间</string>
+    <string name="sum_ring_title">响铃时长</string>
+    <string name="sum_start_exact">%1$s 启动</string>
+    <string name="sum_start_exact_tomorrow">明天 %1$s 启动</string>
+    <string name="sum_start_delay">%1$s后启动</string>
+    <string name="sum_start_now">立即启动</string>
+    <string name="sum_ring_value">响铃%1$s</string>
+    <string name="sum_ring_off">不超时</string>
+    <string name="sum_pending">待设置</string>
+    <string name="summary_scheduled">已预约 %1$s</string>
+    <string name="summary_configured">已设置 · 待确定</string>
+    <string name="banner_delay">将于%1$s后启动来电</string>
+    <string name="banner_now">立即启动来电</string>
+    <string name="banner_ring">响铃 %1$s</string>
+    <string name="banner_ring_off">响铃不超时</string>
+    <string name="unit_sec">%1$d 秒</string>
+    <string name="unit_min">%1$d 分钟</string>
+    <string name="unit_min_sec">%1$d 分 %2$d 秒</string>
+    <string name="compass_mode_hour">时</string>
+    <string name="compass_mode_min">分</string>
+    <string name="compass_drag_hour">拖动表盘选小时</string>
+    <string name="compass_drag_min">拖动表盘选分钟</string>
+    <string name="wheel_minutes">分</string>
+    <string name="wheel_seconds">秒</string>
+    <string name="exact_hint">点按设定时刻</string>
+    <string name="dialog_set_time">设定来电时刻</string>
+    <string name="toast_custom_delay">自定义延迟 %1$d 秒</string>
+
+    <!-- 振铃时长 -->
+    <string name="label_ring_timeout">响铃时长</string>
+    <string name="chip_ring_15">15秒</string>
+    <string name="chip_ring_30">30秒</string>
+    <string name="chip_ring_45">45秒</string>
+    <string name="chip_ring_60">60秒</string>
+    <string name="chip_ring_off">不超时</string>
+
+    <!-- 3. 接听音频 -->
+    <string name="section_answer_audio">3. 接听后播放的音频</string>
+    <string name="answer_audio_unset">未设置（接听后保持静音）</string>
+    <string name="action_pick_audio">选择音频</string>
+    <string name="action_clear">清除</string>
+    <string name="toast_answer_audio_set">接听音频已设置：%1$s</string>
+    <string name="toast_audio_share_failed">分享音频导入失败</string>
+    <string name="audio_lib_title">选择音频</string>
+    <string name="audio_lib_search">搜索文件名或文件夹</string>
+    <string name="audio_lib_all">全部</string>
+    <string name="audio_lib_browse">浏览其他文件</string>
+    <string name="audio_lib_cancel">取消</string>
+    <string name="audio_lib_perm">需要允许读取本机音频，才能列出音频库</string>
+            <string name="audio_lib_recorder_none">未连接 · 连接后可在此直接选择录音</string>
+    <string name="audio_lib_recorder_title">录音机的录音</string>
+    <string name="audio_lib_recorder_pick_connect">连接</string>
+    <string name="audio_lib_recorder_open">打开</string>
+    <string name="audio_lib_recorder_close">收起</string>
+    <string name="audio_lib_recorder_linked">已连接 · 点右侧打开/收起录音列表</string>
+    <string name="audio_lib_grant">去授权</string>
+    <string name="audio_lib_empty">音频库里没有找到音频文件，可用下方「浏览其他文件」</string>
+    <string name="toast_answer_audio_cleared">接听音频已清除</string>
+
+    <!-- 4. 按键音 -->
+    <string name="section_key_sounds">4. 按拨号键播放声音</string>
+    <string name="key_sounds_hint">为拨号键配置对应声音，通话中按下该键即播放。</string>
+    <string name="key_sound_configured">已配置</string>
+    <string name="key_sound_unset">未配置</string>
+    <string name="action_pick">选择</string>
+    <string name="toast_key_sound_set">按键 %1$s 已设置：%2$s</string>
+    <string name="toast_key_sound_cleared">按键 %1$s 已清除</string>
+
+    <!-- 触发 -->
+    <string name="action_call_scheduled">确定定时来电</string>
+    <string name="action_call_now">立即来电</string>
+    <string name="action_cancel_schedule">取消定时</string>
+    <string name="status_need_number">请先填写来电号码</string>
+    <string name="status_account_disabled">电话账户未启用，无法发起。请点上方提示去开启。</string>
+    <string name="status_call_triggered">来电已发起，请留意拨号器</string>
+    <string name="status_scheduled">已定时：%1$d 秒后来电（%2$s / %3$s）</string>
+    <string name="status_schedule_failed">触发失败：请检查精确闹钟权限</string>
+    <string name="status_schedule_cancelled">定时已取消</string>
+    <string name="audio_picked">已选音频</string>
+</resources>
