@@ -30,6 +30,23 @@
 - 🎧 **音频库**：搜索 / 按文件夹筛选 / 试听预览 / 录音机录音（SAF 单独授权，不需要"所有文件"权限）/ 分享导入
 - 🩺 **权限体检**：集中展示电话、通讯录、音频、闹钟、电池白名单、自启动状态，顶部提醒一键忽略
 
+## 📸 界面预览
+
+<p align="center">
+  <img src="Screenshots/preview.png" width="760" alt="Mq7-Fakecall 真机实拍预览" />
+</p>
+
+<details>
+<summary>查看单张大图（vivo Android 11 实拍）</summary>
+
+| 来电设置 | 音频库 / 试听 | 拨号键音频 |
+|:---:|:---:|:---:|
+| <img src="Screenshots/01_home.png" width="220" /> | <img src="Screenshots/03_audiolib.png" width="220" /> | <img src="Screenshots/04_keypad.png" width="220" /> |
+| **真实来电页** | **通话计时页** | **权限体检** |
+| <img src="Screenshots/05_incoming.png" width="220" /> | <img src="Screenshots/06_active.png" width="220" /> | <img src="Screenshots/07_permissions.png" width="220" /> |
+
+</details>
+
 ## 📱 使用方法
 
 ### 1️⃣ 首次准备
