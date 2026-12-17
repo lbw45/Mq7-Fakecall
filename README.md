@@ -1,71 +1,114 @@
-# Mq7-Fakecall
+<div align="center">
 
-一款基于 Android 系统 Telecom 框架的模拟来电应用：注册系统级电话账户，让**原生拨号器**弹出与真实来电一致的界面，而不是自绘假的来电页。
+# 📞 Mq7-Fakecall
 
-> 仅用于个人演示、视频拍摄、恶搞等合法场景。请勿用于诈骗、骚扰或任何违法用途，详见[免责声明](#免责声明)。
+**基于 Android Telecom 框架的模拟来电应用 —— 用系统拨号器弹出以假乱真的真实来电界面**
 
-## 功能
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android-green.svg)]()
+[![MinSdk](https://img.shields.io/badge/minSdk-23-orange.svg)]()
+[![Kotlin](https://img.shields.io/badge/Kotlin-1.9.24-7F52FF.svg)]()
+[![Compose](https://img.shields.io/badge/Jetpack_Compose-Material3-4285F4.svg)]()
 
-- **来电信息**：自定义来电人姓名与号码，触发前随时可改；可选保存到通讯录以正确显示姓名
-- **定时触发**：立即 / 预设档位（10s / 30s / 1min / 5min）/ 自定义秒数 / 指定时刻；支持锁屏、息屏、杀后台后准时响铃
-- **接听音频**：为来电设置接听后循环播放的音频（媒体库、录音机录音、系统文件选择器或分享导入）
-- **拨号键音频**：为 `0-9`、`*`、`#` 各配置一段音频，通话中按对应键即播放
-- **音频库**：搜索、按文件夹筛选、试听预览；录音机录音通过 SAF 目录授权单独列出（不需要“所有文件访问”权限）
-- **权限体检**：卡片 5 集中展示电话/通讯录/音频/闹钟/电池白名单/自启动等权限状态，顶部提醒支持一键忽略
+*不是自绘的假来电页，而是系统级真实来电*
 
-## 工作原理
+</div>
+
+---
+
+## ✨ 功能
+
+- 🧑 **来电信息**：自定义来电人姓名与号码（可从通讯录选择 / 保存到通讯录以正确显示姓名）
+- ⏰ **定时触发**：立即 / 10s / 30s / 1min / 5min / 自定义秒数 / 指定时刻，锁屏息屏杀后台均准时响铃
+- 🔔 **响铃时长**：15s–60s 或不超时（挂机前保持响铃）
+- 🎵 **接听音频**：为来电预设一段音频，接听后自动循环播放
+- ⌨️ **拨号键音频**：为 `0-9` `*` `#` 各配置一段声音，通话中按对应键即播放
+- 🎧 **音频库**：搜索 / 按文件夹筛选 / 试听预览 / 录音机录音（SAF 单独授权，不需要"所有文件"权限）/ 分享导入
+- 🩺 **权限体检**：集中展示电话、通讯录、音频、闹钟、电池白名单、自启动状态，顶部提醒一键忽略
+
+## 📱 使用方法
+
+### 1️⃣ 首次准备
+
+打开应用后先到 **卡片 5 · 权限设置**，按提示逐项开启：
+
+- 电话权限（允许读取电话状态）
+- 电池优化白名单（防止定时被系统冻结）
+- 精确闹钟权限
+- 厂商自启动（小米/华为等需要，确认开启后点顶部提醒的「忽略」即可）
+
+### 2️⃣ 设置来电
+
+1. **卡片 1**：填写来电人姓名与号码（可点「通讯录选择」，或勾选保存到通讯录）
+2. **卡片 2**：选择触发方式 —— 立即 / 延迟秒数 / 精确时刻
+3. **卡片 3**：设置响铃时长（建议 15 秒以上，留够接听时间）
+4. **卡片 4（可选）**：点「更换」从音频库选择接听音频；在九宫格上给 `1` `2` `3` 等键配置按键音
+5. 点底部 **「确定定时来电」**
+
+### 3️⃣ 等待与接听
+
+- 到时间后**系统拨号器**会弹出真实来电界面（锁屏、通知栏完全一致）
+- 像接真实电话一样**滑动接听** → 进入通话计时页，自动循环播放你设置的接听音频
+- 通话中点开**拨号键盘**，按已配置的键（如 `1`）即可播放对应声音
+- 点挂断结束通话，一切如常
+
+### 4️⃣ 添加音频
+
+- 「更换 → 选择音频」：从媒体库搜索/筛选/试听
+- 点 **🎙 录音机 → 连接**：在系统目录选择器里授权录音机文件夹，即可直接列出录音机的录音（自动解除厂商 `.nomedia` 限制）
+- 也可以从文件管理器/微信里把音频**分享**给本应用直接设为接听音频
+
+## ⚙️ 工作原理
 
 ```
-PhoneAccount 注册
+PhoneAccount 注册（系统级电话账户）
   └─> TelecomManager.addNewIncomingCall()
         └─> ConnectionService.onCreateIncomingConnection()
-              └─> Connection.setRinging()          // 系统拨号器弹真实来电页
-                    └─> Connection.onAnswer() → setActive()  // 进入通话计时页
-                          └─> 按 DTMF 键 → onPlayDtmfTone() → 播放对应音频
+              └─> Connection.setRinging()              // 系统拨号器弹出真实来电页
+                    └─> Connection.onAnswer() → setActive()   // 进入通话计时页
+                          └─> DTMF 按键 → onPlayDtmfTone() → 播放对应音频
 ```
 
-所有来电与通话界面均由系统和厂商拨号器提供，因此锁屏、通知、通话计时、按键音等行为与真实来电一致。
+来电界面、锁屏通知、通话计时、按键音全部由系统与厂商拨号器提供，因此体验与真实来电无法区分。
 
-## 权限说明
+## 🔐 权限说明
 
 | 权限 | 用途 |
 |---|---|
-| `READ_PHONE_STATE` / `READ_PHONE_NUMBERS` | 读取本机号码与电话账户状态 |
-| `READ_CONTACTS` / `WRITE_CONTACTS` | 从通讯录选择联系人、保存来电人姓名以正确显示 |
-| `READ_MEDIA_AUDIO`（Android 13+）/ `READ_EXTERNAL_STORAGE`（≤12） | 读取本机音频文件 |
-| `SCHEDULE_EXACT_ALARM` / `RECEIVE_BOOT_COMPLETED` / `WAKE_LOCK` | 定时精确响铃、开机恢复、锁屏唤醒 |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 引导加入电池白名单，防止定时被系统冻死 |
+| `READ_PHONE_STATE` / `READ_PHONE_NUMBERS` | 读取电话账户与本机号码状态 |
+| `READ_CONTACTS` / `WRITE_CONTACTS` | 选择联系人、保存来电人姓名 |
+| `READ_MEDIA_AUDIO`（13+）/ `READ_EXTERNAL_STORAGE`（≤12） | 读取本机音频文件 |
+| `SCHEDULE_EXACT_ALARM` / `RECEIVE_BOOT_COMPLETED` / `WAKE_LOCK` | 精确定时响铃、开机恢复、锁屏唤醒 |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 引导加入电池白名单 |
 
-录音机目录通过 **SAF（系统文件选择器）** 单独授权，不申请 `MANAGE_EXTERNAL_STORAGE`（所有文件访问）。
+录音机目录通过 **SAF 系统文件选择器**单独授权，不申请"所有文件访问"权限。应用完全离线，不上传任何数据。
 
-## 构建
+## 🧩 兼容性
 
-环境要求：**JDK 11**、**Android SDK platform 33**（compileSdk / targetSdk = 33，勿随意升级到 34+，否则需同步升级 AGP 与 Gradle）。
+`minSdk 23`（Android 6.0+）。已实测：**Android 11**（vivo V2045A）、**Android 13**（Redmi Note 12 Turbo）、**Android 14**（AOSP 模拟器）。
+
+已知厂商差异（应用已内置适配）：
+
+- **自启动**：系统无公开检测 API，应用不做误判，由你确认后点「忽略」
+- **电池白名单**：MIUI 等写入存在异步延迟，返回应用会自动复查
+- **录音机录音**：MIUI 录音目录带 `.nomedia` 不入媒体库，连接录音目录后自动解除并扫描入库
+
+## 🛠 从源码构建
+
+环境：**JDK 11** + **Android SDK platform 33**。
 
 ```bash
 ./gradlew assembleDebug
-# 产物：app/build/outputs/apk/debug/app-debug.apk
-```
-
-或用 Android Studio 打开项目直接运行。安装：
-
-```bash
+# 产物: app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-技术栈：Kotlin 1.9.24 + Jetpack Compose（Material 3）+ Android Telecom + Gradle 7.6.4 / AGP 7.4.2。
+技术栈：Kotlin 1.9.24 · Jetpack Compose (Material 3) · Android Telecom · Gradle 7.6.4 / AGP 7.4.2
 
-## 兼容性与已知厂商差异
+## ⚠️ 免责声明
 
-- `minSdk 23`（Android 6.0），已在 **Android 11（vivo V2045A）/ Android 13（Redmi Note 12 Turbo）/ Android 14（AOSP 模拟器）** 实测
-- **自启动**：Android 无公开检测 API，应用不做“已开启”的误判，由你确认后使用顶部提醒的「忽略」
-- **电池白名单**：MIUI 等 ROM 写入白名单存在异步延迟，返回应用后会自动复查刷新
-- **录音机录音**：MIUI 等厂商录音目录带 `.nomedia` 且不入系统媒体库；连接录音目录后应用会自动移除 `.nomedia` 并触发系统扫描，让录音可被列出与播放
+本软件仅为模拟来电的技术演示，不提供伪装主叫号码、绕过运营商或任何欺诈能力。使用者须遵守当地法律法规，不得用于骚扰、诈骗或侵犯他人权益；由此产生的责任由使用者自行承担。
 
-## 免责声明
+## 📄 License
 
-本软件仅提供模拟来电的技术演示，不提供任何伪装主叫号码、绕过运营商或欺诈能力。使用者须遵守当地法律法规，不得用于骚扰、诈骗或侵犯他人权益。作者与贡献者不对任何滥用行为承担责任。
-
-## 许可
-
-[MIT License](LICENSE) —— 本项目为独立实现，未复制任何第三方 GPL 源码。
+[MIT](LICENSE) © 2026 Mq7-Fakecall Contributors —— 本项目为独立实现，未复制任何第三方 GPL 源码。
